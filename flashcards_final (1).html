@@ -1,0 +1,326 @@
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ca&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;🧳 VOCABULARI DE SUPERVIVÈNCIA&lt;/title&gt;
+&lt;style&gt;
+* {margin:0;padding:0;box-sizing:border-box}
+body {font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#f5f7fa 0%,#c3cfe2 100%);padding:20px;min-height:100vh;line-height:1.4}
+.container {max-width:400px;margin:0 auto;background:white;border-radius:20px;padding:30px;box-shadow:0 20px 40px rgba(0,0,0,0.1)}
+h1 {text-align:center;color:#1a202c;font-size:28px;margin-bottom:10px}
+.subtitle {text-align:center;color:#4a5568;font-size:14px;margin-bottom:25px}
+.filters {display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:25px}
+.filter {padding:10px 16px;background:#edf2f7;border:1px solid #e2e8f0;border-radius:20px;cursor:pointer;font-size:13px;font-weight:500;transition:all 0.3s}
+.filter.active {background:#3182ce;color:white}
+.card {width:100%;height:140px;background:linear-gradient(135deg,#4299e1 0%,#3182ce 100%);color:white;border-radius:16px;margin-bottom:20px;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 10px 25px rgba(66,153,225,0.3);transition:transform 0.3s}
+.card:hover {transform:translateY(-3px)}
+.card-content {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:90%}
+.emoji {position:absolute;top:15px;left:15px;font-size:28px}
+.word {font-size:24px;font-weight:bold;margin-bottom:5px}
+.translation {font-size:18px;font-weight:500}
+.controls {display:flex;justify-content:space-between;margin-top:25px}
+.btn {flex:1;padding:12px 20px;margin:0 5px;background:#48bb78;color:white;border:none;border-radius:12px;cursor:pointer;font-size:15px;font-weight:600;transition:background 0.3s}
+.btn:hover {background:#38a169}
+.btn:active {transform:scale(0.98)}
+.progress {height:6px;background:#e2e8f0;border-radius:3px;margin:20px 0;overflow:hidden}
+.progress-bar {height:100%;background:#4299e1;border-radius:3px;transition:width 0.3s}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;container&quot;&gt;
+&lt;h1&gt;🧳 VOCABULARI DE SUPERVIVÈNCIA&lt;/h1&gt;
+&lt;p class=&quot;subtitle&quot;&gt;150 paraules per 4t ESO&lt;/p&gt;
+
+&lt;div class=&quot;filters&quot; id=&quot;filters&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;card&quot; id=&quot;currentCard&quot; onclick=&quot;flipCard()&quot;&gt;
+  &lt;div class=&quot;emoji&quot; id=&quot;emoji&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;card-content&quot;&gt;
+    &lt;div class=&quot;word&quot; id=&quot;word&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;translation&quot; id=&quot;translation&quot; style=&quot;display:none;&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;progress&quot;&gt;
+  &lt;div class=&quot;progress-bar&quot; id=&quot;progressBar&quot; style=&quot;width:0%&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;controls&quot;&gt;
+  &lt;button class=&quot;btn&quot; onclick=&quot;previousCard()&quot;&gt;⬅️ Anterior&lt;/button&gt;
+  &lt;button class=&quot;btn&quot; onclick=&quot;randomCard()&quot;&gt;🎲 Aleatòria&lt;/button&gt;
+  &lt;button class=&quot;btn&quot; onclick=&quot;nextCard()&quot;&gt;➡️ Següent&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+// 150 PARAULES COMPLETES
+const vocab = [
+  // AEROPORT (25)
+  {cat:'Aeroport',eng:'Airport',emoji:'🛫',theme:'airport'},
+  {cat:'Vol',eng:'Flight',emoji:'🛫',theme:'airport'},
+  {cat:'Targeta d\'embarcament',eng:'Boarding pass',emoji:'🛫',theme:'airport'},
+  {cat:'Porta d\'embarcament',eng:'Gate',emoji:'🛫',theme:'airport'},
+  {cat:'Equipatge',eng:'Luggage',emoji:'🛫',theme:'airport'},
+  {cat:'Recollida d\'equipatge',eng:'Baggage claim',emoji:'🛫',theme:'airport'},
+  {cat:'Taulell de facturació',eng:'Check-in desk',emoji:'🛫',theme:'airport'},
+  {cat:'Control de seguretat',eng:'Security check',emoji:'🛫',theme:'airport'},
+  {cat:'Duana',eng:'Customs',emoji:'🛫',theme:'airport'},
+  {cat:'Sortida',eng:'Departure',emoji:'🛫',theme:'airport'},
+  {cat:'Arribada',eng:'Arrival',emoji:'🛫',theme:'airport'},
+  {cat:'Passaport',eng:'Passport',emoji:'🛫',theme:'airport'},
+  {cat:'DNI',eng:'ID card',emoji:'🛫',theme:'airport'},
+  {cat:'Passatger',eng:'Passenger',emoji:'🛫',theme:'airport'},
+  {cat:'Pilot',eng:'Pilot',emoji:'🛫',theme:'airport'},
+  {cat:'Tripulació de cabina',eng:'Cabin crew',emoji:'🛫',theme:'airport'},
+  {cat:'Seient',eng:'Seat',emoji:'🛫',theme:'airport'},
+  {cat:'Seient de finestra',eng:'Window seat',emoji:'🛫',theme:'airport'},
+  {cat:'Hora d\'embarcament',eng:'Boarding time',emoji:'🛫',theme:'airport'},
+  {cat:'Retard',eng:'Delay',emoji:'🛫',theme:'airport'},
+  {cat:'Pista d\'enlairament',eng:'Runway',emoji:'🛫',theme:'airport'},
+  {cat:'Enlairar-se',eng:'Take off',emoji:'🛫',theme:'airport'},
+  {cat:'Aterrar',eng:'Land',emoji:'🛫',theme:'airport'},
+  {cat:'Terminal',eng:'Terminal',emoji:'🛫',theme:'airport'},
+  {cat:'Companyia aèria',eng:'Airline',emoji:'🛫',theme:'airport'},
+
+  // RESTAURANT (25)
+  {cat:'Restaurant',eng:'Restaurant',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Cambrer/Cambrera',eng:'Waiter/Waitress',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Xef',eng:'Chef',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Carta',eng:'Menu',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Entrant',eng:'Starter',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Plat principal',eng:'Main course',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Postres',eng:'Dessert',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Beguda',eng:'Drink',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Tovalló',eng:'Napkin',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Plat',eng:'Plate',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Forquilla',eng:'Fork',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Ganivet',eng:'Knife',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Cullera',eng:'Spoon',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Taula',eng:'Table',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Compte',eng:'Bill',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Propina',eng:'Tip',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Comanda',eng:'Order',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Client',eng:'Customer',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Estovalla',eng:'Tablecloth',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Reserva',eng:'Reservation',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Ple',eng:'Busy',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Deliciós',eng:'Delicious',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Fer cua',eng:'Wait in line',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Plat del dia',eng:'Special of the day',emoji:'🍽️',theme:'restaurant'},
+  {cat:'Menjar per emportar',eng:'Takeaway',emoji:'🍽️',theme:'restaurant'},
+
+  // SUPERMERCAT (25)
+  {cat:'Supermercat',eng:'Supermarket',emoji:'🛒',theme:'supermarket'},
+  {cat:'Carro de la compra',eng:'Trolley',emoji:'🛒',theme:'supermarket'},
+  {cat:'Cistell',eng:'Basket',emoji:'🛒',theme:'supermarket'},
+  {cat:'Caixer/Caixera',eng:'Cashier',emoji:'🛒',theme:'supermarket'},
+  {cat:'Rebut',eng:'Receipt',emoji:'🛒',theme:'supermarket'},
+  {cat:'Prestatge',eng:'Shelf',emoji:'🛒',theme:'supermarket'},
+  {cat:'Producte',eng:'Product',emoji:'🛒',theme:'supermarket'},
+  {cat:'Passadís',eng:'Aisle',emoji:'🛒',theme:'supermarket'},
+  {cat:'Preu',eng:'Price',emoji:'🛒',theme:'supermarket'},
+  {cat:'Descompte',eng:'Discount',emoji:'🛒',theme:'supermarket'},
+  {cat:'Caixa',eng:'Checkout',emoji:'🛒',theme:'supermarket'},
+  {cat:'Oferta',eng:'Offer',emoji:'🛒',theme:'supermarket'},
+  {cat:'Menjar fresc',eng:'Fresh food',emoji:'🛒',theme:'supermarket'},
+  {cat:'Menjar congelat',eng:'Frozen food',emoji:'🛒',theme:'supermarket'},
+  {cat:'Productes lactis',eng:'Dairy products',emoji:'🛒',theme:'supermarket'},
+  {cat:'Verdura',eng:'Vegetables',emoji:'🛒',theme:'supermarket'},
+  {cat:'Fruita',eng:'Fruit',emoji:'🛒',theme:'supermarket'},
+  {cat:'Carn',eng:'Meat',emoji:'🛒',theme:'supermarket'},
+  {cat:'Peix',eng:'Fish',emoji:'🛒',theme:'supermarket'},
+  {cat:'Cereals',eng:'Cereal',emoji:'🛒',theme:'supermarket'},
+  {cat:'Forn',eng:'Bakery',emoji:'🛒',theme:'supermarket'},
+  {cat:'Begudes',eng:'Drinks',emoji:'🛒',theme:'supermarket'},
+  {cat:'Bossa',eng:'Bag',emoji:'🛒',theme:'supermarket'},
+  {cat:'Marca',eng:'Brand',emoji:'🛒',theme:'supermarket'},
+  {cat:'Ecològic',eng:'Organic',emoji:'🛒',theme:'supermarket'},
+
+  // TRANSPORT PÚBLIC (25)
+  {cat:'Autobús',eng:'Bus',emoji:'🚌',theme:'transport'},
+  {cat:'Parada d\'autobús',eng:'Bus stop',emoji:'🚌',theme:'transport'},
+  {cat:'Metro',eng:'Metro',emoji:'🚌',theme:'transport'},
+  {cat:'Tren',eng:'Train',emoji:'🚌',theme:'transport'},
+  {cat:'Tramvia',eng:'Tram',emoji:'🚌',theme:'transport'},
+  {cat:'Bitllet',eng:'Ticket',emoji:'🛒',theme:'transport'},
+  {cat:'Màquina expenedora',eng:'Ticket machine',emoji:'🚌',theme:'transport'},
+  {cat:'Estació',eng:'Station',emoji:'🚌',theme:'transport'},
+  {cat:'Conductor',eng:'Driver',emoji:'🚌',theme:'transport'},
+  {cat:'Passatger',eng:'Passenger',emoji:'🚌',theme:'transport'},
+  {cat:'Seient',eng:'Seat',emoji:'🚌',theme:'transport'},
+  {cat:'Horari',eng:'Timetable',emoji:'🚌',theme:'transport'},
+  {cat:'Trajecte',eng:'Route',emoji:'🚌',theme:'transport'},
+  {cat:'Viatge',eng:'Journey',emoji:'🚌',theme:'transport'},
+  {cat:'Tarifa',eng:'Fare',emoji:'🚌',theme:'transport'},
+  {cat:'Lector de targetes',eng:'Card reader',emoji:'🚌',theme:'transport'},
+  {cat:'Andana',eng:'Platform',emoji:'🚌',theme:'transport'},
+  {cat:'Retard',eng:'Delay',emoji:'🚌',theme:'transport'},
+  {cat:'Hora punta',eng:'Rush hour',emoji:'🚌',theme:'transport'},
+  {cat:'Parada',eng:'Stop',emoji:'🚌',theme:'transport'},
+  {cat:'Abonament',eng:'Bus pass',emoji:'🚌',theme:'transport'},
+  {cat:'Revisor',eng:'Conductor',emoji:'🚌',theme:'transport'},
+  {cat:'Avís per megafonia',eng:'Announcement',emoji:'🚌',theme:'transport'},
+  {cat:'Mapa',eng:'Map',emoji:'🚌',theme:'transport'},
+  {cat:'Revisor de bitllets',eng:'Ticket inspector',emoji:'🚌',theme:'transport'},
+
+  // HOTEL (25)
+  {cat:'Hotel',eng:'Hotel',emoji:'🏨',theme:'hotel'},
+  {cat:'Recepció',eng:'Reception',emoji:'🏨',theme:'hotel'},
+  {cat:'Recepcionista',eng:'Receptionist',emoji:'🏨',theme:'hotel'},
+  {cat:'Habitació',eng:'Room',emoji:'🏨',theme:'hotel'},
+  {cat:'Habitació individual',eng:'Single room',emoji:'🏨',theme:'hotel'},
+  {cat:'Habitació doble',eng:'Double room',emoji:'🏨',theme:'hotel'},
+  {cat:'Suite',eng:'Suite',emoji:'🏨',theme:'hotel'},
+  {cat:'Reserva',eng:'Reservation',emoji:'🏨',theme:'hotel'},
+  {cat:'Registrar-se',eng:'Check-in',emoji:'🏨',theme:'hotel'},
+  {cat:'Marçar de l\'hotel',eng:'Check-out',emoji:'🏨',theme:'hotel'},
+  {cat:'Clau de l\'habitació',eng:'Room key',emoji:'🏨',theme:'hotel'},
+  {cat:'Ascensor',eng:'Elevator',emoji:'🏨',theme:'hotel'},
+  {cat:'Planta',eng:'Floor',emoji:'🏨',theme:'hotel'},
+  {cat:'Vestíbul',eng:'Lobby',emoji:'🏨',theme:'hotel'},
+  {cat:'Hoste',eng:'Guest',emoji:'🏨',theme:'hotel'},
+  {cat:'Esmorzar',eng:'Breakfast',emoji:'🏨',theme:'hotel'},
+  {cat:'Dinar',eng:'Lunch',emoji:'🏨',theme:'hotel'},
+  {cat:'Sopar',eng:'Dinner',emoji:'🏨',theme:'hotel'},
+  {cat:'Bufet',eng:'Buffet',emoji:'🏨',theme:'hotel'},
+  {cat:'Servei d\'habitacions',eng:'Room service',emoji:'🏨',theme:'hotel'},
+  {cat:'Tovalloles',eng:'Towels',emoji:'🏨',theme:'hotel'},
+  {cat:'Llit',eng:'Bed',emoji:'🏨',theme:'hotel'},
+  {cat:'Aire condicionat',eng:'Air conditioning',emoji:'🏨',theme:'hotel'},
+  {cat:'Reserva',eng:'Booking',emoji:'🏨',theme:'hotel'},
+  {cat:'Connexió Wi-Fi',eng:'Wi-Fi',emoji:'🏨',theme:'hotel'},
+
+  // ENTREVISTA TREBALL (25)
+  {cat:'Entrevista',eng:'Interview',emoji:'💼',theme:'interview'},
+  {cat:'Treball',eng:'Job',emoji:'💼',theme:'interview'},
+  {cat:'Candidat',eng:'Candidate',emoji:'💼',theme:'interview'},
+  {cat:'Empresari',eng:'Employer',emoji:'💼',theme:'interview'},
+  {cat:'Treballador',eng:'Employee',emoji:'💼',theme:'interview'},
+  {cat:'Experiència',eng:'Experience',emoji:'💼',theme:'interview'},
+  {cat:'Habilitats',eng:'Skills',emoji:'💼',theme:'interview'},
+  {cat:'Punts forts',eng:'Strengths',emoji:'💼',theme:'interview'},
+  {cat:'Punts febles',eng:'Weaknesses',emoji:'💼',theme:'interview'},
+  {cat:'Currículum',eng:'CV',emoji:'💼',theme:'interview'},
+  {cat:'Referències',eng:'References',emoji:'💼',theme:'interview'},
+  {cat:'Preguntes',eng:'Questions',emoji:'💼',theme:'interview'},
+  {cat:'Resposta',eng:'Answer',emoji:'💼',theme:'interview'},
+  {cat:'Confiança',eng:'Confidence',emoji:'💼',theme:'interview'},
+  {cat:'Manera de vestir',eng:'Dress code',emoji:'💼',theme:'interview'},
+  {cat:'Lloc de treball',eng:'Position',emoji:'💼',theme:'interview'},
+  {cat:'Empresa',eng:'Company',emoji:'💼',theme:'interview'},
+  {cat:'Contractar',eng:'Hire',emoji:'💼',theme:'interview'},
+  {cat:'Sol·licitar',eng:'Apply',emoji:'💼',theme:'interview'},
+  {cat:'Formulari de sol·licitud',eng:'Application form',emoji:'💼',theme:'interview'},
+  {cat:'Salari',eng:'Salary',emoji:'💼',theme:'interview'},
+  {cat:'Jornada completa',eng:'Full-time',emoji:'💼',theme:'interview'},
+  {cat:'Mitja jornada',eng:'Part-time',emoji:'💼',theme:'interview'},
+  {cat:'Experiència requerida',eng:'Experience required',emoji:'💼',theme:'interview'},
+  {cat:'Oportunitat',eng:'Opportunity',emoji:'💼',theme:'interview'}
+];
+
+let currentIndex = 0;
+let currentTheme = 'all';
+let isFlipped = false;
+let filteredVocab = vocab;
+
+// Inicialitzar
+window.onload = function() {
+  createFilters();
+  showCard();
+  updateProgress();
+};
+
+// Crear filtres
+function createFilters() {
+  const themes = ['all', 'airport', 'restaurant', 'supermarket', 'transport', 'hotel', 'interview'];
+  const filtersContainer = document.getElementById('filters');
+  themes.forEach(theme =&gt; {
+    const btn = document.createElement('button');
+    btn.className = 'filter';
+    btn.dataset.theme = theme;
+    btn.textContent = getFilterLabel(theme);
+    btn.onclick = () =&gt; filterByTheme(theme);
+    filtersContainer.appendChild(btn);
+  });
+  document.querySelector('[data-theme="all"]').classList.add('active');
+}
+
+// Etiquetes dels filtres
+function getFilterLabel(theme) {
+  const labels = {
+    'all': '🎯 TOTS (150)',
+    'airport': '🛫 Aeroport (25)',
+    'restaurant': '🍽️ Restaurant (25)',
+    'supermarket': '🛒 Supermercat (25)',
+    'transport': '🚌 Transport (25)',
+    'hotel': '🏨 Hotel (25)',
+    'interview': '💼 Treball (25)'
+  };
+  return labels[theme] || theme;
+}
+
+// Filtrar per tema
+function filterByTheme(theme) {
+  currentTheme = theme;
+  filteredVocab = theme === 'all' ? vocab : vocab.filter(v =&gt; v.theme === theme);
+  document.querySelectorAll('.filter').forEach(btn =&gt; {
+    btn.classList.toggle('active', btn.dataset.theme === theme);
+  });
+  currentIndex = 0;
+  showCard();
+  updateProgress();
+}
+
+// Mostrar targeta
+function showCard() {
+  const card = filteredVocab[currentIndex];
+  document.getElementById('emoji').textContent = card.emoji;
+  document.getElementById('word').textContent = card.cat;
+  document.getElementById('translation').textContent = card.eng;
+  isFlipped = false;
+  document.getElementById('translation').style.display = 'none';
+}
+
+// Flip targeta
+function flipCard() {
+  const translation = document.getElementById('translation');
+  isFlipped = !isFlipped;
+  translation.style.display = isFlipped ? 'block' : 'none';
+  if (isFlipped) {
+    document.querySelector('.card').style.background = 'linear-gradient(135deg,#f6ad55 0%,#ed813a 100%)';
+  } else {
+    document.querySelector('.card').style.background = 'linear-gradient(135deg,#4299e1 0%,#3182ce 100%)';
+  }
+}
+
+// Següent
+function nextCard() {
+  currentIndex = (currentIndex + 1) % filteredVocab.length;
+  showCard();
+  updateProgress();
+}
+
+// Anterior
+function previousCard() {
+  currentIndex = (currentIndex - 1 + filteredVocab.length) % filteredVocab.length;
+  showCard();
+  updateProgress();
+}
+
+// Aleatòria
+function randomCard() {
+  currentIndex = Math.floor(Math.random() * filteredVocab.length);
+  showCard();
+  updateProgress();
+}
+
+// Actualitzar progrés
+function updateProgress() {
+  const progress = (currentIndex + 1) / filteredVocab.length * 100;
+  document.getElementById('progressBar').style.width = progress + '%';
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
